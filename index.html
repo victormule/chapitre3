@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B0A08">
+<title>Kléber — Galerie des Batailles</title>
+
+<!-- Typo d'inscription néoclassique. Repli élégant sur Georgia si le réseau la bloque. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Feuille de style de l'expérience (voir chpt3-style/chp3-style.css) -->
+<link rel="stylesheet" href="chp3-style/chp3-style.css">
+</head>
+<body>
+
+<div class="cinema-container" id="container">
+
+    <div id="scene">
+        <img src="chp3-images/kleber_versaille2.webp"
+             srcset="chp3-images/kleber_versaille2-400.webp 400w,
+                     chp3-images/kleber_versaille2-600.webp 600w,
+                     chp3-images/kleber_versaille2.webp 979w"
+             sizes="100vw"
+             alt="Buste de Jean-Baptiste Kléber, Galerie des Batailles, Versailles"
+             class="travelling-img" id="img" draggable="false" decoding="async" fetchpriority="high">
+    </div>
+
+    <canvas class="overlay" id="dust"></canvas>
+    <div class="overlay warmlight"></div>
+    <div class="overlay darkness"></div>
+    <div class="overlay grain" id="grain"></div>
+
+    <svg id="hotspots" class="hotspots" xmlns="http://www.w3.org/2000/svg" aria-hidden="false">
+        <defs>
+            <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="4"  result="b1"/>
+                <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b2"/>
+                <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="glow-click" x="-90%" y="-90%" width="280%" height="280%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b1"/>
+                <feGaussianBlur in="SourceGraphic" stdDeviation="22" result="b2"/>
+                <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="ink-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="1" stdDeviation="3" flood-color="#000" flood-opacity="1"/>
+            </filter>
+        </defs>
+    </svg>
+
+    <header class="titleblock" id="titleblock">
+        <div class="eyebrow" id="eyebrow"></div>
+    </header>
+
+    <div class="hint" id="hint"></div>
+    <div class="veil" id="veil"></div>
+
+</div>
+
+<!-- Moteur : configuration d'abord, logique ensuite. `defer` préserve l'ordre
+     de chargement et garantit un DOM déjà analysé au moment de l'exécution. -->
+<script defer src="chp3-src/chp3-config.js"></script>
+<script defer src="chp3-src/chp3-main.js"></script>
+</body>
+</html>
